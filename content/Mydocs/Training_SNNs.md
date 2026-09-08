@@ -1,5 +1,6 @@
 ---
 title: Training SNNs
+date: 2026-07-20T00:00:00+00:00
 weight : 0
 tags: ["SNN", "Torch", "Neural Networks", "Training"]
 showToc: true
@@ -56,13 +57,13 @@ $$\frac{d\sigma(x)}{dx} = \beta\sigma(x)(1 - \sigma(x))\tag{4}$$
 
 <u>*fast sigmoid function*</u>
 
-$$\sigma(x) = \frac{x}{1 + |x|} \tag{5}$$$
+$$\sigma(x) = \frac{x}{1 + |x|} \tag{5}$$
 
 <u>*D(fast sigmoid function)*</u>
 
-$$\frac{d\sigma(x)}{dx} = \frac{1}{(1 + |x|)^2} \tag{6}$$$
+$$\frac{d\sigma(x)}{dx} = \frac{1}{(1 + |x|)^2} \tag{6}$$
 
-`Code`
+<u>**Code**</u>
 
 $$\text{heaviside}(x) \approx \sigma(x)$$
 
@@ -306,7 +307,7 @@ This target is applied at every time step of the simulation, thus also generatin
 $$\mathcal{L}_{CE} = \sum_t\mathcal{L}_{CE}[t] \tag{17}$$
 </div>
 
-This is just one of many possible ways to apply a loss function to a spiking neural network. A few variety of approaches are available to use in  `snn.functional`.
+This is just one of many possible ways to apply a loss function to a spiking neural network. A few variety of approaches are available to use in  [`snnTorch.functional`](https://snntorch.readthedocs.io/en/latest/snntorch.functional.html).
 
 
 #### code 
@@ -364,10 +365,6 @@ class LeakySurrogate(nn.Module):
           (mem,) = ctx.saved_tensors  # retrieve the membrane potential 
           grad = 1 / (1 + (np.pi * mem).pow_(2)) * grad_output # Eqn 5
           return grad
-
-#-------------------------- Hyperparameters -------------------------
-
-
 
 
 lif1 = LeakySurrogate(beta=0.9) # similar to snn.Leaky(beta=0.9) as all snnTorch neurons apply surrogate gradients (Atan) by default
