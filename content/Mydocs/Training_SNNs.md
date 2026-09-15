@@ -356,14 +356,14 @@ class LeakySurrogate(nn.Module):
   class ATan(torch.autograd.Function):
       @staticmethod
       def forward(ctx, mem):
-          spk = (mem > 0).float() # Heaviside on the forward pass: Eq(2)
+          spk = (mem > 0).float() # Heaviside on the forward pass
           ctx.save_for_backward(mem)  # store the membrane for use in the backward pass
           return spk
 
       @staticmethod
       def backward(ctx, grad_output):
           (mem,) = ctx.saved_tensors  # retrieve the membrane potential 
-          grad = 1 / (1 + (np.pi * mem).pow_(2)) * grad_output # Eqn 5
+          grad = 1 / (1 + (np.pi * mem).pow_(2)) * grad_output 
           return grad
 
 
@@ -612,6 +612,31 @@ print(f"Test Set Accuracy: {100 * correct / total:.2f}%")
 ### Pytorch drawbacks
 
 ### what are we missing in the SNNs ?
+
+### Training Pseudocode
+
+1. define global variable and other options 
+- ```
+    dtype=torch.float
+    data_path='./data'
+    device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+  ```
+2. Load and understand data
+3. Decide hyperparameters
+    - <u>*Batch size*</u>: Based on GPU memory, data size, gradient estimation noise
+    - <u>*Learning rate*</u>: Based on optimizer, loss landscape, batch size 
+    - ...
+4. Transform and normalize data while using 
+5. create dataloader
+6. define neuron Parameters
+    - time steps
+    - decay rate 
+7 define network architecture 
+    - hidden layer neuron for 3 layer network 
+    - ...
+
+
+
 
 ### References
 
