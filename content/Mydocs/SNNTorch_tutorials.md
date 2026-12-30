@@ -341,11 +341,11 @@ Now say some arbitrary time-varying current $I_{\rm in}(t)$ is injected into the
 
 $$I_{\rm in}(t) = I_{R} + I_{C}$$
 
-From Ohm's Law, the membrane potential measured between the inside and outside of the neuron $U_{\rm mem}$ is proportional to the current through the resistor:
+From Ohm's Law, the membrane potential measured between the inside and outside of the neuron $V_{\rm mem}$ is proportional to the current through the resistor:
 
 $$I_{R}(t) = \frac{V_{\rm mem}(t)}{R}$$
 
-The capacitance is a proportionality constant between the charge stored on the capacitor $Q$ and $U_{\rm mem}(t)$:
+The capacitance is a proportionality constant between the charge stored on the capacitor $Q$ and $V_{\rm mem}(t)$:
 
 
 $$Q = CV_{\rm mem}(t)$$
@@ -368,7 +368,7 @@ The passive membrane is therefore described by a linear differential equation.
 
 For a derivative of a function to be of the same form as the original function, i.e., $\frac{dV_{\rm mem}(t)}{dt} \propto V_{\rm mem}(t)$, this implies the solution is exponential with a time constant $\tau$.
 
-Say the neuron starts at some value $U_{0}$ with no further input, i.e., $I_{\rm in}(t)=0$. The solution of the linear differential equation is:
+Say the neuron starts at some value $V_{0}$ with no further input, i.e., $I_{\rm in}(t)=0$. The solution of the linear differential equation is:
 
 $$V_{\rm mem}(t) = V_0e^{-\frac{t}{\tau}}$$
 
@@ -418,7 +418,7 @@ we will first **simplify** the current LIF model discussed previously to
 
 
 <div>
-$$U[t+1] = \underbrace{\beta V[t]}_{\mathrm{decay}} + \underbrace{WX[t+1]}_{\mathrm{input}} - \underbrace{S[t]V_{\mathrm{thr}}}_{\mathrm{reset}} \tag{0}$$
+$$V[t+1] = \underbrace{\beta V[t]}_{\mathrm{decay}} + \underbrace{WX[t+1]}_{\mathrm{input}} - \underbrace{S[t]V_{\mathrm{thr}}}_{\mathrm{reset}} \tag{0}$$
 </div>
 
 
@@ -463,7 +463,7 @@ $$WX[t] = I_{\rm in}[t] \tag{7}$$
 
 This can be interpreted in the following way. $X[t]$ is an input voltage, or spike, and is scaled by the synaptic conductance of $W$ to generate a current injection to the neuron. This gives us the following result:
 
-$$U[t+1] = \beta U[t] + WX[t+1] \tag{8}$$
+$$V[t+1] = \beta V[t] + WX[t+1] \tag{8}$$
 
 
 In future simulations, the effects of $W$ and $\beta$ are decoupled.
@@ -653,7 +653,7 @@ Now only transmitter release dynamics but also neurotransmitters activate the po
 The simplest model of synaptic current assumes an increasing current on a very fast time-scale, followed by a relatively slow exponential decay, as seen in the AMPA receptor response above. This is very similar to the membrane potential dynamics of Lapicque's model.
 
 
-The synaptic model has two exponentially decaying terms: $I_{\rm syn}(t)$ and $U_{\rm mem}(t)$. The ratio between subsequent terms (i.e., decay rate) of $I_{\rm syn}(t)$ is set to $\alpha$, and that of $U(t)$ is set to $\beta$:
+The synaptic model has two exponentially decaying terms: $I_{\rm syn}(t)$ and $V_{\rm mem}(t)$. The ratio between subsequent terms (i.e., decay rate) of $I_{\rm syn}(t)$ is set to $\alpha$, and that of $V(t)$ is set to $\beta$:
 
 $$ \alpha = e^{-\Delta t/\tau_{\rm syn}}$$
 
@@ -663,7 +663,7 @@ where the duration of a single time step is normalized to $\Delta t = 1$ in futu
 
 $$I_{\rm syn}[t+1]=\underbrace{\alpha I_{\rm syn}[t]}_\text{decay} + \underbrace{WX[t+1]}_\text{input}$$
 
-$$U[t+1] = \underbrace{\beta V[t]}_\text{decay} + \underbrace{I_{\rm syn}[t+1]}_\text{input} - \underbrace{R[t]}_\text{reset}$$
+$$V[t+1] = \underbrace{\beta V[t]}_\text{decay} + \underbrace{I_{\rm syn}[t+1]}_\text{input} - \underbrace{R[t]}_\text{reset}$$
 
 The same conditions for spiking as the previous LIF neurons still hold:
 
